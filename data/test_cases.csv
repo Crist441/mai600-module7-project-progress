@@ -1,0 +1,7 @@
+test_id,question,expected_source,expected_answer_notes
+Q1,What is a RAID log and what do its four letters stand for?,01_raid_log_reference_guide.md,"A RAID log stands for Risks, Assumptions, Issues, and Dependencies."
+Q2,What is a RACI matrix and what does each of its four roles mean?,02_raci_matrix_reference_guide.md,"R=Responsible, A=Accountable, C=Consulted, I=Informed."
+Q3,How should a PMO decide which risk to escalate first when comparing probability and impact?,03_risk_probability_impact_framework.md,Escalate first when probability is Certain/High AND impact is High.
+Q4,Under what conditions should Apex Process Solutions reject a change request?,04_change_request_decision_model.md,"Reject when the request arrives late, implementation is nearly complete, or it threatens the baseline."
+Q5,When must a risk be escalated to the weekly PMO steering review?,05_pmo_risk_management_policy.md,"Escalate when probability is Certain/High + High impact, a client-committed date is at risk, or a dependency has no response within 5 business days."
+Q6,"What five things must an escalation note include, in order?",06_pmo_escalation_communication_guide.md,"Headline, current status, what is not yet known, recommended next action, decision needed (if any)."

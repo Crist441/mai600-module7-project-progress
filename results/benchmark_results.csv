@@ -1,0 +1,7 @@
+model,runtime,endpoint,response_time_seconds,answer_length_characters,notes
+llama3.2:3b,"Ollama (local Windows install, personal laptop)",http://localhost:11434/api/generate,30.0,206,Generated from top-2 retrieved chunks (nomic-embed-text embeddings).
+llama3.2:3b,"Ollama (local Windows install, personal laptop)",http://localhost:11434/api/generate,43.3,769,Generated from top-2 retrieved chunks (nomic-embed-text embeddings).
+llama3.2:3b,"Ollama (local Windows install, personal laptop)",http://localhost:11434/api/generate,14.7,190,Generated from top-2 retrieved chunks (nomic-embed-text embeddings).
+llama3.2:3b,"Ollama (local Windows install, personal laptop)",http://localhost:11434/api/generate,20.2,289,Generated from top-2 retrieved chunks (nomic-embed-text embeddings).
+llama3.2:3b,"Ollama (local Windows install, personal laptop)",http://localhost:11434/api/generate,28.3,464,Generated from top-2 retrieved chunks (nomic-embed-text embeddings).
+llama3.2:3b,"Ollama (local Windows install, personal laptop)",http://localhost:11434/api/generate,37.8,649,Generated from top-2 retrieved chunks (nomic-embed-text embeddings).

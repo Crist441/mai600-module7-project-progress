@@ -1,0 +1,124 @@
+test_id,rank,chunk_id,doc_id,title,score,chunk_text
+Q1,1,01_raid_log_reference_guide.md-CHUNK,01_raid_log_reference_guide.md,RAID Log Reference Guide,0.8268,"## What a RAID log is
+
+A RAID log is a single tracking document used by project managers to record four
+categories of project information:
+
+- **R — Risks:** Uncertain future events that could negatively affect the project if
+  they occur (e.g., ""the primary vendor may miss the delivery date"").
+- **A — Assumptions:** Things the team believes to be true for planning purposes, but
+  which have not be"
+Q1,2,01_raid_log_reference_guide.md-CHUNK,01_raid_log_reference_guide.md,RAID Log Reference Guide,0.7166,"# RAID Log Reference Guide
+
+**Document type:** PM reference / best-practice guide
+**Source:** Standard project management practice (not company-confidential)"
+Q1,3,01_raid_log_reference_guide.md-CHUNK,01_raid_log_reference_guide.md,RAID Log Reference Guide,0.6796,"## Why this matters for AI-assisted PMO tools
+
+A local language model asked to explain a RAID log without grounding in this
+definition may describe it as a generic activity log or status journal — a fluent
+but incorrect answer, because ""RAID"" is also a common acronym in unrelated fields
+(for example, ""Redundant Array of Independent Disks"" in storage technology). Any
+AI system operating in this dom"
+Q2,1,02_raci_matrix_reference_guide.md-CHUNK,02_raci_matrix_reference_guide.md,RACI Matrix Reference Guide,0.8659,"## What a RACI matrix is
+
+A RACI matrix is a role-assignment tool that clarifies who does what on a task or
+deliverable. Each person or role involved in a task is assigned exactly one of four
+labels for that task:
+
+- **R — Responsible:** The person who actually performs the work.
+- **A — Accountable:** The person with final decision-making authority and
+  ownership of the outcome. Ideally only one"
+Q2,2,02_raci_matrix_reference_guide.md-CHUNK,02_raci_matrix_reference_guide.md,RACI Matrix Reference Guide,0.723,"# RACI Matrix Reference Guide
+
+**Document type:** PM reference / best-practice guide
+**Source:** Standard project management practice (not company-confidential)"
+Q2,3,02_raci_matrix_reference_guide.md-CHUNK,02_raci_matrix_reference_guide.md,RACI Matrix Reference Guide,0.6366,"## Why this matters for AI-assisted PMO tools
+
+Because ""RAID"" and ""RACI"" share three of four letters and both apply to project
+governance, a language model answering from unguided memory can conflate the two,
+invent an incorrect expansion of one acronym, or drop one of the four RACI roles.
+Grounding the answer in this reference document reduces that risk."
+Q3,1,03_risk_probability_impact_framework.md-CHUNK,03_risk_probability_impact_framework.md,Risk Probability x Impact Framework,0.8209,"## Purpose
+
+This framework helps a PMO decide which of several open risks should be escalated
+or addressed first, when time and attention are limited."
+Q3,2,03_risk_probability_impact_framework.md-CHUNK,03_risk_probability_impact_framework.md,Risk Probability x Impact Framework,0.7979,"## Why this matters for AI-assisted PMO tools
+
+A model asked to prioritize risks should reference both probability and impact
+explicitly for more than one risk, not just restate the risk with the most
+alarming-sounding language. This document exists so a RAG system can ground a
+prioritization answer in a consistent, explainable method rather than an
+unstated internal judgment."
+Q3,3,05_pmo_risk_management_policy.md-CHUNK,05_pmo_risk_management_policy.md,Apex PMO Risk Management Policy,0.7899,"## Escalation rule
+
+A risk must be escalated to the weekly PMO steering review when **any** of the
+following is true:
+
+1. Probability is Certain or High **and** impact is High.
+2. The risk affects the project's ability to meet a client-committed date.
+3. The risk depends on a decision or resource outside the project team's control
+   (a dependency, in RAID-log terms) and no response has been logge"
+Q4,1,04_change_request_decision_model.md-CHUNK,04_change_request_decision_model.md,Apex Change Request Decision Model,0.8052,"## Policy
+
+Apex Process Solutions' PMO applies the following rule set when a change request is
+raised against an active project:
+
+- **ACCEPT** when the request comes from the customer, cost/timeline impact has been
+  evaluated, and it supports the project's stated objective.
+- **REJECT** when the request arrives at the end of the project, implementation is
+  nearly complete, or it threatens the pr"
+Q4,2,04_change_request_decision_model.md-CHUNK,04_change_request_decision_model.md,Apex Change Request Decision Model,0.7345,"# Apex Process Solutions — Change Request Decision Model
+
+**Document type:** Fictional company policy (continuity with Module 4/5 prompt sets)
+**Source:** Self-created fictional example for classroom use — no real company, client, or
+confidential information"
+Q4,3,04_change_request_decision_model.md-CHUNK,04_change_request_decision_model.md,Apex Change Request Decision Model,0.6878,"## Example
+
+*""Meridian Bank has asked, two weeks before go-live, to add a completely new
+reporting module that was never mentioned in the original SOW. The core integration
+is 95% complete and in final testing.""*
+
+This example triggers both the REJECT condition (late-stage, threatens baseline) and
+the ESCALATE condition (not in the SOW). A well-reasoned answer should name both
+triggers rather than"
+Q5,1,05_pmo_risk_management_policy.md-CHUNK,05_pmo_risk_management_policy.md,Apex PMO Risk Management Policy,0.8343,"## Escalation rule
+
+A risk must be escalated to the weekly PMO steering review when **any** of the
+following is true:
+
+1. Probability is Certain or High **and** impact is High.
+2. The risk affects the project's ability to meet a client-committed date.
+3. The risk depends on a decision or resource outside the project team's control
+   (a dependency, in RAID-log terms) and no response has been logge"
+Q5,2,03_risk_probability_impact_framework.md-CHUNK,03_risk_probability_impact_framework.md,Risk Probability x Impact Framework,0.741,"## Purpose
+
+This framework helps a PMO decide which of several open risks should be escalated
+or addressed first, when time and attention are limited."
+Q5,3,05_pmo_risk_management_policy.md-CHUNK,05_pmo_risk_management_policy.md,Apex PMO Risk Management Policy,0.7089,"## Scope
+
+This policy applies to all active projects managed by the Apex Process Solutions
+PMO. It defines how project risks are logged, rated, and escalated."
+Q6,1,06_pmo_escalation_communication_guide.md-CHUNK,06_pmo_escalation_communication_guide.md,Apex PMO Escalation Communication Guide,0.8349,"## Required structure for an escalation note
+
+Every escalation note must include, in this order:
+
+1. **Headline** — one sentence stating the risk/issue and why it needs attention now.
+2. **Current status** — what is known as of today, stated as fact, not speculation.
+3. **What is not yet known** — explicitly separate from ""current status,"" so the
+   committee does not treat an assumption as a conf"
+Q6,2,06_pmo_escalation_communication_guide.md-CHUNK,06_pmo_escalation_communication_guide.md,Apex PMO Escalation Communication Guide,0.7153,"## Tone requirements
+
+Escalation notes must be written for a non-technical executive audience: no
+internal jargon (e.g., avoid terms like ""race condition,"" ""staging table,"" or
+""retry logic"" without a plain-language explanation), no blame language directed at
+a specific team or client, and no invented numbers or dates that were not confirmed
+by the project team."
+Q6,3,05_pmo_risk_management_policy.md-CHUNK,05_pmo_risk_management_policy.md,Apex PMO Risk Management Policy,0.6583,"## Escalation rule
+
+A risk must be escalated to the weekly PMO steering review when **any** of the
+following is true:
+
+1. Probability is Certain or High **and** impact is High.
+2. The risk affects the project's ability to meet a client-committed date.
+3. The risk depends on a decision or resource outside the project team's control
+   (a dependency, in RAID-log terms) and no response has been logge"
