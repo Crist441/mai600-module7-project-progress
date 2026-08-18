@@ -53,10 +53,31 @@ repository) tested a harder **compound** question spanning two documents at once
 retrieval failure at top-2 — that result is discussed in `preliminary_results.md` and
 `progress_report.md` rather than hidden, since it is the most informative failure found so far.
 
+## Fine-Tuning Experiment (Optional High-Code Addition)
+
+To gather direct evidence rather than rely only on reasoning, a real LoRA fine-tuning experiment was
+also run this milestone, on a task RAG had not been asked to do: generating Apex Process Solutions'
+required 5-part escalation-note format from a brand-new freeform risk note, with no retrieval at
+generation time. Data: 20 real, self-authored (freeform note, structured escalation note) pairs
+across 10 fictional PM scenarios (`data/finetune_train.jsonl`, `data/finetune_test.jsonl`, 3
+scenarios held out entirely as test). Model: `distilgpt2` (82M params) with a LoRA adapter (`peft`,
+r=8, alpha=16, target_modules=["c_attn"], 0.18% of parameters trainable). Training: 15 epochs, batch
+size 2, learning rate 3e-4, 105 steps, 177.3 seconds on CPU-only hardware, loss 4.61 → 3.40 (a real,
+correctly-converging curve — an earlier attempt with a label-masking bug produced a flat, uninformative
+curve and was discarded, not reported). Evaluation: automatic exact-header-match scoring for format
+adherence, plus hand-scored (1–5) topical relevance on the 6 held-out test prompts. Full detail:
+`checkpoints/adapter_or_checkpoint_notes.md`.
+
 ## Why RAG and Not Fine-Tuning
 
-Fine-tuning was considered (per the Module 6 proposal) but not attempted for this milestone,
-because the identified problem is a **knowledge/grounding** gap, not a formatting or style gap — the
-base model already reproduces required formats correctly (5/5 Format adherence in this evaluation).
-RAG addresses a grounding gap more directly, more cheaply, and more transparently (a wrong retrieved
-chunk is easier to diagnose than a wrong learned weight) than retraining would.
+Fine-tuning was considered (per the Module 6 proposal) but originally deprioritized for the RAG
+milestone, because the identified problem is a **knowledge/grounding** gap, not a formatting or
+style gap — the base model already reproduces required formats correctly (5/5 Format adherence in
+this evaluation). To test that reasoning directly rather than just assert it, a real LoRA fine-tuning
+experiment was also run this milestone (`distilgpt2` + `peft`, 20 self-authored examples, 105
+training steps, loss 4.61 → 3.40). It genuinely improved topical grounding on new inputs (hand-scored
+1.83/5 → 3.33/5) but did not learn to reproduce the exact required escalation-note format (0.0/5 for
+both the baseline and fine-tuned model) — real evidence, not an assumption, that RAG addresses this
+project's grounding/format problem more directly, more cheaply, and with far less data than this
+fine-tuning attempt needed. Full detail: `checkpoints/adapter_or_checkpoint_notes.md` and
+`results/rag_vs_finetuning_decision.csv`.

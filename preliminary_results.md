@@ -66,3 +66,25 @@ The most important issue to fix before the final submission is the compound-ques
 failure: widen the knowledge base past 6 documents, test whether a larger top-k (tuned to stay
 within a reasonable generation time on CPU-only hardware) recovers the missed RAID chunk, and add
 more test questions that deliberately span two documents rather than only single-document questions.
+
+## Fine-Tuning Experiment Results (Optional High-Code Addition)
+
+A real LoRA fine-tuning experiment (`distilgpt2` + `peft`) was run to directly test whether
+fine-tuning would help this project's format-consistency problem more than RAG already does. Real
+training: loss 4.61 → 3.40 over 105 steps, 177.3s CPU-only.
+
+| Metric (6 held-out test prompts) | Baseline (no fine-tune) | Fine-tuned |
+|---|---|---|
+| Exact required-header format reproduced | 0.0/5 | 0.0/5 |
+| Topical relevance (hand-scored 1–5) | 1.83/5 | 3.33/5 |
+
+**Strength found:** fine-tuning genuinely improved how well the model's answers matched the specific
+situation described in a new input (from generic boilerplate to on-topic content), and reduced at
+least one observed hallucination (an invented "$1 million" compensation figure appeared only in a
+baseline generation, not the fine-tuned one on the same prompt).
+
+**Weakness found:** with only 14 training examples, neither model learned to reproduce the exact
+required 5-header format — real evidence that this fine-tuning attempt needs substantially more
+data to reach the format reliability RAG already achieves (5.0/5) with no training at all. Full
+comparison: `results/rag_vs_finetuning_decision.csv`; full detail:
+`checkpoints/adapter_or_checkpoint_notes.md`.

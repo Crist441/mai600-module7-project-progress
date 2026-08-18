@@ -9,7 +9,7 @@
 - [ ] Gemini
 - [ ] GitHub Copilot
 - [x] Claude Code
-- [ ] Hugging Face
+- [x] Hugging Face (`transformers`, `peft`, `datasets` — real local LoRA fine-tuning run on `distilgpt2`)
 - [x] Ollama (`nomic-embed-text` for embeddings, `llama3.2:3b` for generation — real, executed local calls, not planned/simulated)
 - [ ] LM Studio
 - [ ] Other: ___________
@@ -22,6 +22,13 @@ structure, regenerated a full rank-1/2/3 retrieval log for all 6 test questions,
 evaluation chart, and drafted `progress_report.md`, `methodology_draft.md`, and
 `preliminary_results.md`. No new fabricated numbers were introduced during this reorganization —
 every metric in this repository traces back to a real Ollama call.
+
+Claude Code also wrote and ran the optional LoRA fine-tuning experiment (`gen_finetune_dataset.py`,
+`run_lora_finetune.py`): generated the 20 self-authored training/test examples, wrote the LoRA
+training loop with `peft`, executed the real training run (105 steps, 177.3s, loss 4.61 → 3.40 on
+`distilgpt2`), and scored the resulting generations. A real bug was found in the first training
+attempt (loss computed over padding tokens, producing a flat, non-informative loss curve) and fixed
+before the reported run.
 
 ## Prompts Used
 
@@ -53,8 +60,13 @@ used and saved in the Module 6 repository's `results/rag_demo_results.md`.
 - A follow-up attempt to fix that compound-question failure with a wider top-4 retrieval window
   timed out three times (up to 600 seconds) on this CPU-only laptop and is reported as an
   unresolved limitation, not silently dropped or replaced with an estimate.
-- Fine-tuning was not attempted for this milestone; `checkpoints/adapter_or_checkpoint_notes.md`
-  explains why RAG was judged the better fit for the specific problem this project targets.
+- The LoRA fine-tuning experiment did not achieve its target: neither the baseline nor the
+  fine-tuned model reproduced the exact required 5-header escalation-note format on any of the 6
+  held-out test prompts (0.0/5 for both), even though training genuinely converged (loss
+  4.61 → 3.40) and topical relevance clearly improved (1.83/5 → 3.33/5, hand-scored). This is
+  reported as a real negative result — `checkpoints/adapter_or_checkpoint_notes.md` explains why
+  RAG remains the better fit and what would need to change (more training data) for fine-tuning to
+  close that gap.
 
 ## Academic Integrity Statement
 

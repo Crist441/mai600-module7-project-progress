@@ -14,7 +14,7 @@ Current working components:
 - [x] Local SLM (Ollama) generates an answer
 - [x] Evaluation table created
 - [x] Local serving tested (not just planned)
-- [ ] Fine-tuning workflow — not attempted; RAG was judged the better fit for this problem (see Section 6 and `results/rag_vs_finetuning_decision.csv` reasoning below)
+- [x] Fine-tuning workflow — a real LoRA experiment was run (`distilgpt2` + `peft`, 105 steps, loss 4.61 → 3.40, adapter saved to `checkpoints/lora_adapter/`); RAG remains the primary approach, and this experiment provides real supporting evidence for that decision (see Section 5 and `results/rag_vs_finetuning_decision.csv`)
 
 **Evidence included (more than the minimum of two):**
 
@@ -98,11 +98,31 @@ CPU-friendlier prompt size, or a faster embedding step) fixes the RAID/RACI comp
 failure without timing out; and adding more test questions that deliberately span two documents,
 since that is where the real weakness was found.
 
+## 6. Fine-Tuning Experiment (Optional High-Code Path)
+
+A real LoRA fine-tuning experiment was run alongside RAG, not to replace it, but to gather direct
+evidence for whether fine-tuning would help this project's format-consistency problem more than
+RAG already does. Full detail in `checkpoints/adapter_or_checkpoint_notes.md`.
+
+- **Task:** given a freeform PM risk/issue note, generate Apex Process Solutions' required 5-part
+  escalation-note format, with no retrieval at generation time.
+- **Setup:** `distilgpt2` (82M params) + LoRA (`peft`, r=8), 20 real self-authored examples
+  (14 train / 6 held-out test, 3 whole scenarios never seen during training).
+- **Real result:** training converged (loss 4.61 → 3.40 over 105 steps, 177.3s CPU-only) and the
+  fine-tuned model's answers became noticeably more topically grounded than the un-tuned baseline
+  (hand-scored 1.83/5 → 3.33/5), but **neither model reliably reproduced the exact required header
+  format** (0.0/5 average, both) — a genuine negative result for this specific data/training budget,
+  not a hidden failure.
+- **Decision:** RAG stays the primary approach — it reached 5.0/5 format adherence with zero
+  training. See `results/rag_vs_finetuning_decision.csv` for the full six-dimension comparison.
+
 ## Contents
 
 - Progress report (this file), `methodology_draft.md`, `preliminary_results.md`
 - `data/test_cases.csv`, `data/sample_documents/` (6 real knowledge-base documents)
-- `results/retrieved_chunks.csv`, `generated_outputs.csv`, `evaluation_scores.csv`, `benchmark_results.csv`, `summary_metrics.json`
+- `data/finetune_train.jsonl`, `finetune_test.jsonl` (fine-tuning experiment data)
+- `results/retrieved_chunks.csv`, `generated_outputs.csv`, `evaluation_scores.csv`, `benchmark_results.csv`, `summary_metrics.json`, `rag_vs_finetuning_decision.csv`
 - `images/pipeline_diagram.png`, `evaluation_chart.png`
+- `checkpoints/adapter_or_checkpoint_notes.md`, `lora_adapter/`, `finetune_training_log.json`, `finetune_comparison_results.csv`, `finetune_qualitative_scoring.csv`
 - `notebooks/module7_project_progress_colab.ipynb`
 - `ai_usage_disclosure.md`

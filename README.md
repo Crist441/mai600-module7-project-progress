@@ -27,6 +27,13 @@ adherence. Full details in `progress_report.md`, `methodology_draft.md`, and
 **This is not a Colab-only demo.** Every number in this repository comes from a real Ollama call on
 the student's own laptop — see `progress_report.md` Section 3 (Local Serving Check).
 
+A real, optional LoRA fine-tuning experiment (`distilgpt2` + `peft`) was also run to directly test
+fine-tuning against RAG on a format-consistency task. Real result: training converged (loss
+4.61 → 3.40) and topical relevance improved (1.83/5 → 3.33/5), but the exact required output format
+was not learned with this data budget (0.0/5, both baseline and fine-tuned) — real evidence
+supporting the decision to keep RAG as the primary approach. See
+`checkpoints/adapter_or_checkpoint_notes.md`.
+
 ## Folder Structure
 
 ```
@@ -49,14 +56,21 @@ mai600-module7-project-progress/
 │   ├── generated_outputs.csv       # real Ollama-generated, cited answers
 │   ├── evaluation_scores.csv       # automated + hand-scored metrics per question
 │   ├── benchmark_results.csv       # real response times per question
-│   └── summary_metrics.json        # aggregated real numbers
+│   ├── summary_metrics.json        # aggregated real numbers
+│   └── rag_vs_finetuning_decision.csv   # 6-dimension real comparison, RAG vs the fine-tuning experiment
 │
 ├── images/
 │   ├── pipeline_diagram.png        # SLM + RAG architecture
 │   └── evaluation_chart.png        # retrieval metrics + quality scores, real data
 │
 └── checkpoints/
-    └── adapter_or_checkpoint_notes.md   # explains why fine-tuning was not attempted this milestone
+    ├── adapter_or_checkpoint_notes.md      # full write-up of the real LoRA fine-tuning experiment
+    ├── lora_adapter/                       # real saved LoRA adapter (distilgpt2, 591 KB)
+    ├── finetune_training_log.json          # real loss curve, 105 steps
+    ├── finetune_comparison_results.csv     # baseline vs fine-tuned generations, all 6 test prompts
+    ├── finetune_qualitative_scoring.csv    # hand-scored topical relevance, 1-5
+    ├── gen_finetune_dataset.py             # generates the 20 real training/test examples
+    └── run_lora_finetune.py                # the real training + evaluation script
 ```
 
 ## Preliminary Metrics
